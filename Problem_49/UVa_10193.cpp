@@ -1,23 +1,17 @@
 #include <iostream>
 #include <string>
-#include <numeric>
+#include <algorithm>
 using namespace std;
-
-int tod(string a){
-    int s=0;
-    for (char c:a)s=s*2+c-'0';
-    return s;
-}
 
 int main() {
     int t;
     cin>>t;
     for (int tc=1;tc<=t;tc++){
-        string s,l;
-        cin>>s>>l;
-        int sd=tod(s),ld=tod(l);
+        string a,b;
+        cin>>a>>b;
+        int x=stoi(a,nullptr,2),y=stoi(b,nullptr,2);
         cout<<"Pair #"<<tc<<": ";
-        if (gcd(sd,ld)>1)cout<<"All you need is love!\n";
+        if (__gcd(x,y)>1)cout<<"All you need is love!\n";
         else cout<<"Love is not all you need!\n";
     }
     return 0;
