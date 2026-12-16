@@ -1,57 +1,36 @@
 #include <iostream>
 #include <string>
-#include <map>
 #include <vector>
 using namespace std;
 
-static map <char,int> d={{'N',1},{'E',2},{'S',3},{'W',4},{'L',-1},{'R',1}};
-static map <int,char> id={{1,'N'},{2,'E'},{3,'S'},{4,'W'}};
+int main() {
+    int bx,by,x,y;
+    cin>>bx>>by;
+    string h="ESWN",s;
+    int dx[]={1,0,-1,0};
+    int dy[]={0,-1,0,1};
+    bool scent[51][51]={};
+    char c;
 
-int main(){
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int w,h,x,y;
-    cin>>w>>h;
-    vector <int> spotx,spoty;
-    while (cin>>x>>y){
-        char face;
-        string move;
-        cin>>face>>move;
-        int f=d[face];
-        bool fall=false;
-        for (size_t i=0;i<move.size();i++){
-            if (move[i]!='F'){
-                f+=d[move[i]];
-                if (f>4)f=1;
-                else if (f<1)f=4;
-            }
-            else{
-                if (f==1||f==3)
-                    y-=(f-2);
-                else
-                    x-=(f-3);
-            }
-            if (x>w||y>h||x<0||y<0){
-                bool safe=false;
-                if (f==1||f==3)
-                    y+=(f-2);
-                else
-                    x+=(f-3);
-                for (size_t j=0;j<spotx.size();j++)
-                    if (x==spotx[j]&&y==spoty[j])
-                        safe=true;
-                if (!safe){
-                    fall=true;
+    while (cin>>x>>y>>c>>s){
+        int u=h.find(c);
+        bool lost=false;
+        for (char op:s){
+            if (op=='R')u=(u+1)%4;
+            else if (op=='L')u=(u+3)%4;
+            else if (op=='F'){
+                int nx=x+dx[u],ny=y+dy[u];
+                if (nx<0||nx>bx||ny<0||ny>by){
+                    if (scent[x][y])continue;
+                    scent[x][y]=true;
+                    lost=true;
                     break;
                 }
+                x=nx;
+                y=ny;
             }
         }
-        if (fall){
-            spotx.push_back(x);
-            spoty.push_back(y);
-            cout<<x<<" "<<y<<" "<<id[f]<<" LOST\n";
-        }
-        else cout<<x<<" "<<y<<" "<<id[f]<<"\n";
+        cout<<x<<' '<<y<<' '<<h[u]<<(lost?" LOST\n":"\n");
     }
     return 0;
 }
