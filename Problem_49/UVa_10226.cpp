@@ -20,7 +20,7 @@ int main() {
             total++;
         }
         for (auto p:k)cout<<p.first<<" "<<fixed<<setprecision(4)<<p.second/total*100<<'\n';
-        cout<<'\n';
+        if (t)cout<<'\n';
     }
     return 0;
 }
