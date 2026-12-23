@@ -5,7 +5,7 @@ using namespace std;
 int main() {
     int n,d;
     while (cin>>n>>d){
-        if (d<2){cout<<"Boring!\n";continue;}
+        if (n==0||d<2){cout<<"Boring!\n";continue;}
         bool b=false;
         vector <int> k;
         do{
