@@ -13,6 +13,7 @@ int main() {
             cout<<k[k.find(tolower(c))-2];
         else cout<<c;
         }
+        cout<<'\n';
     }
     return 0;
 }
