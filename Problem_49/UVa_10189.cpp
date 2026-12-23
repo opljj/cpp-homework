@@ -7,6 +7,7 @@ int main() {
     const int x[8]={-1,0,1,-1,1,-1,0,1},y[8]={1,1,1,0,0,-1,-1,-1};
     int w,l,t=1;
     while (cin>>w>>l&&w!=0&&l!=0){
+        if (t>1)cout<<'\n';
         vector <string> f(w);
         for (string &x:f)cin>>x;
         for (int i=0;i<w;i++){
