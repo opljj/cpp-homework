@@ -2,7 +2,6 @@
 #include <vector>
 #include <sstream>
 #include <string>
-#include <cmath>
 using namespace std;
 
 int main() {
@@ -16,10 +15,11 @@ int main() {
         stringstream ss(s);
         vector <int> f;
         while (ss>>y)f.push_back(y);
-        int n=f.size()-1,ans=0;
+        int n=static_cast<int>(f.size())-1;
+        long long ans=0;
         for (int c:f){
-            if(n>0)
-                ans+=(int)pow(x,n-1)*n*c;
+            if (n==0)break;
+            ans=ans*x+1LL*n*c;
             n--;
         }
         cout<<ans<<'\n';
