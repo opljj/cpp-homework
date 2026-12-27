@@ -2,24 +2,21 @@
 #include <algorithm>
 using namespace std;
 
-int main(){
+int nnn(int n,int t){
+    if (n==1)return t;
+    if (n%2==1)return nnn(n*3+1,t+1);
+    else return nnn(n/2,t+1);
+}
+
+int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     int a,b;
     while (cin>>a>>b){
-        int m=0;
-        for (int i=min(a,b);i<=max(a,b);i++){
-            int k=i,sum=1;
-            while (k>1){
-                if (k%2==0)
-                    k/=2;
-                else 
-                    k=k*3+1;
-                sum++;
-            }
-            m=max(sum,m);
-        }
-        cout<<a<<" "<<b<<" "<<m<<'\n';
+        int ans=0;
+        for (int i=min(a,b);i<=max(a,b);i++)
+            ans=max(nnn(i,1),ans);
+        cout<<a<<' '<<b<<' '<<ans<<'\n';
     }
     return 0;
 }
